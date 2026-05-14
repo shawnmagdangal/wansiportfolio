@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0px;
+        }
+        header{
+            padding: 10px;
+            height: 100px;
+            text-align: center;
+            background-color: rgb(25, 25, 214);
+        }
+        nav{
+            background-color: ;
+            height: 100px;
+        }
+        main{
+            background-color: rgb(207, 195, 217);
+            height: auto;
+        }
+        aside{
+            background-color: rgb(255, 255, 255);
+            width: 30%;
+            float: left;
+
+        }
+       section{
+            background-color: rgb(255, 255, 255);
+            width: 30%;
+            float: left;
+       }
+        article{
+            background-color: rgb(255, 255, 255);
+            width: 30%;
+            float: left;
+            margin: 0%;
+        }
+        footer{
+        padding: 20px;
+        background-color: rgb(207, 27, 165);
+        height: 100px;
+        clear: both;
+        text-align: center;
+        }
+
+    #navbar ul{
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: #333333;
+      }
+      
+    #navbar li{
+        float: left;
+    }
+
+
+    #navbar li a:hover{
+        background-color: rgb(249, 249, 249) ;
+    }
+
+    #navbar a{
+        display: block;
+        color: white;
+        text-align: center;
+        padding: 16px;
+        text-decoration: none;
+    }
+
+    #navbar li a:hover{
+        background-color: blue;
+    }
+
+
+     #navbar2 ul{
+        list-style-type: none;
+        display: block;
+        float: left;
+        padding: 5px;
+        margin: 10px;
+        margin-top: 15px;
+        overflow: hidden;
+      }
+
+      #navbar2 li{
+        padding: 12px 20px;
+        border-radius: 8px;
+        border: 1px solid rgb(198, 198, 207);
+        margin-bottom: 8px;
+      }
+      #navbar2 li:hover{
+        background-color: pink;
+      }
+      #navbar2 a{
+        color: black;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+      }
+
+
+    @media screen and (max-width: 500px){
+        aside, 
+        section,
+        article{
+        width: 100%;
+    
+    }
+}
+    </style>
+</head>
+   <header><h1>This is Header</h1></header>
+
+    <nav id = "navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <nav id = "navbar2">
+        <ul>
+            <li>Home</li>
+            <li>News</li>
+            <li>Contact</li>
+            <li>About</li>
+        </ul>
+    </nav>
+
+        
+            <aside>
+                <h2>Heading 2</h2>
+                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatem molestias porro, distinctio fuga perferendis blanditiis pariatur ullam quasi voluptatibus, commodi veritatis maiores cum laboriosam, alias labore neque nesciunt laudantium vitae?</p>
+            </aside>
+            <section>
+                <h2>Heading 3</h2>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nesciunt veritatis illum, delectus inventore quibusdam nostrum facilis mollitia cum, ducimus deserunt ipsa. Consectetur nulla perspiciatis cupiditate nam delectus ad culpa consequatur!</p>
+           </section>
+            <article>
+                <h2>Heading 4</h2>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nesciunt veritatis illum, delectus inventore quibusdam nostrum facilis mollitia cum, ducimus deserunt ipsa. Consectetur nulla perspiciatis cupiditate nam delectus ad culpa consequatur!</p>
+            </article>
+        
+        <footer>
+            <h1>Footer</h1>
+        </footer>
+</body>
+</html>

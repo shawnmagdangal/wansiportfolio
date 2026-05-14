@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shawn Kerby E. Magdangal — Resume</title>
+    <style>
+        :root {
+            --background: #e8edf7;
+            --surface: #ffffff;
+            --text: #172236;
+            --muted: #5f697f;
+            --primary: #3b5c9a;
+            --primary-soft: rgba(59, 92, 154, 0.12);
+            --border: #d8dde7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, rgba(59,92,154,0.18), transparent 32%), linear-gradient(180deg, #f0f4fb 0%, #e3e9f3 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .nav a {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            border: 1px solid transparent;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav a:hover {
+            background: rgba(59, 92, 154, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(41, 57, 84, 0.12);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .header {
+            padding: 32px 34px 22px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            letter-spacing: 0.05em;
+        }
+
+        .header p {
+            margin: 1rem auto 0;
+            max-width: 720px;
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .profile {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 24px;
+            align-items: center;
+            padding: 0 34px 32px;
+        }
+
+        .profile-img {
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid #c9d4e5;
+            box-shadow: 0 18px 38px rgba(40, 60, 100, 0.08);
+        }
+
+        .profile-img img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .profile-details {
+            display: grid;
+            gap: 0.85rem;
+        }
+
+        .profile-details div {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.98rem;
+            line-height: 1.7;
+        }
+
+        .profile-details strong {
+            min-width: 110px;
+            color: var(--text);
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            padding: 30px;
+        }
+
+        .section {
+            background: #f8fbff;
+            border: 1px solid #e5ebf3;
+            border-radius: 22px;
+            padding: 24px;
+        }
+
+        .section h2 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .section p,
+        .section ul {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.75;
+            font-size: 0.98rem;
+        }
+
+        .section ul {
+            margin-top: 0.8rem;
+            padding-left: 1.2rem;
+        }
+
+        .section ul li {
+            margin-bottom: 0.65rem;
+        }
+
+        .skill-badges {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            background: rgba(59, 92, 154, 0.1);
+            color: var(--text);
+            padding: 0.85rem 1rem;
+            border-radius: 16px;
+            border: 1px solid rgba(59, 92, 154, 0.14);
+            font-size: 0.95rem;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .references table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .references th,
+        .references td {
+            padding: 14px 12px;
+            border: 1px solid #e3e9f2;
+            text-align: left;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .references th {
+            background: #eef4fb;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .footer {
+            padding: 18px 22px 24px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 780px) {
+            .profile,
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile {
+                text-align: center;
+            }
+
+            .profile-details {
+                justify-items: center;
+            }
+
+            .profile-details strong {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    <div class="page">
+        <nav class="nav">
+            <a href="#career">Objective</a>
+            <a href="#expertise">Expertise</a>
+            <a href="#education">Education</a>
+            <a href="#work">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#references">References</a>
+        </nav>
+
+        <article class="card">
+            <div class="header">
+                <h1>Shawn Kerby E. Magdangal</h1>
+                <p>Dedicated learner with strong organization, time management, and teamwork skills. Seeking a role where I can grow through meaningful work and support projects with dependability.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-img">
+                    <img src="Kerby.jpg" alt="Shawn Kerby E. Magdangal">
+                </div>
+                <div class="profile-details">
+                    <div><strong>Location:</strong> Calius Gueco, Concepcion, Tarlac, Philippines</div>
+                    <div><strong>Email:</strong> <a href="mailto:shawnmagdangal@gmail.com">shawnmagdangal@gmail.com</a></div>
+                    <div><strong>Phone:</strong> +63 51 324 1721</div>
+                    <div><strong>Profile:</strong> Responsible • Adaptable • Quick learner</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="card section-grid">
+            <section id="career" class="section">
+                <h2>Career Objective</h2>
+                <p>I want to work hard and achieve the dreams I’m aiming for in the future. I am committed to learning quickly, taking responsibility, and delivering quality work on time.</p>
+            </section>
+
+            <section id="expertise" class="section">
+                <h2>Expertise</h2>
+                <p>I take tasks quickly and keep work organized. I value time, stay punctual, and focus on completing assignments with care.</p>
+            </section>
+
+            <section id="education" class="section full-width">
+                <h2>Education</h2>
+                <ul>
+                    <li>Calius Gueco Elementary School</li>
+                    <li>Anastacio G. Yumul High School</li>
+                    <li>Pampanga State Agricultural University</li>
+                </ul>
+            </section>
+
+            <section id="work" class="section full-width">
+                <h2>Work Experience</h2>
+                <p><strong>Clean and Hygiene</strong> — Student</p>
+                <p>Angeles City, Pampanga</p>
+                <p><strong>Job Description:</strong> I want to gain experience, contribute to the team, and earn money for future needs.</p>
+            </section>
+
+            <section class="section full-width">
+                <h2>Seminars Attended</h2>
+                <p><strong>Calius Gueco, Concepcion, Tarlac</strong> • 01/20/26</p>
+                <p><strong>Description:</strong> Participated in hygiene, driving safety, and environmental clean-up activities.</p>
+                <ul>
+                    <li>Hygiene and cleaning</li>
+                    <li>LTO Caravan</li>
+                    <li>Green and Clean</li>
+                </ul>
+            </section>
+
+            <section id="skills" class="section full-width">
+                <h2>Hardware &amp; Software Skills</h2>
+                <div class="skill-badges">
+                    <div class="badge">Java</div>
+                    <div class="badge">Python</div>
+                    <div class="badge">Microsoft Office</div>
+                    <div class="badge">Google Workspace</div>
+                    <div class="badge">Hardware basics</div>
+                    <div class="badge">Problem solving</div>
+                </div>
+            </section>
+
+            <section class="section full-width">
+                <h2>Additional Skills</h2>
+                <div class="skill-badges">
+                    <div class="badge">Organized</div>
+                    <div class="badge">Adaptable</div>
+                    <div class="badge">Time management</div>
+                    <div class="badge">Accuracy</div>
+                    <div class="badge">Data analysis</div>
+                    <div class="badge">Research</div>
+                </div>
+            </section>
+
+            <section id="references" class="section references full-width">
+                <h2>Character References</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Relationship</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Archie Magdangal</td>
+                            <td>General</td>
+                            <td>archiemagdangal@gmail.com</td>
+                            <td>09514913973</td>
+                        </tr>
+                        <tr>
+                            <td>Leonel Magdangal</td>
+                            <td>OFW</td>
+                            <td>leonelmagdangal@gmail.com</td>
+                            <td>0951493251</td>
+                        </tr>
+                        <tr>
+                            <td>Arlene Magdangal</td>
+                            <td>House Wife</td>
+                            <td>arlenemagdangal@gmail.com</td>
+                            <td>0951493251</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </article>
+
+        <div class="footer">
+            <p><a href="#top">Back to top</a></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shawn Magdangal | Portfolio</title>
+
+<style>
+:root {
+    --bg: #eef2fb;
+    --surface: #ffffff;
+    --surface-soft: #f6f8ff;
+    --primary: #3b5bdb;
+    --primary-strong: #2f47c0;
+    --text: #1f2937;
+    --muted: #5f6c85;
+    --shadow: 0 18px 45px rgba(37, 66, 113, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    line-height: 1.65;
+    background: radial-gradient(circle at top, #f7fbff 0%, var(--bg) 38%, #dde3f4 100%);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-strong);
+    text-decoration: underline;
+}
+
+button {
+    font: inherit;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid rgba(100, 116, 139, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+.header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--primary);
+}
+
+nav a {
+    margin-left: 20px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--text);
+}
+
+main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+#intro {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    padding: 24px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.hero-card {
+    padding: 36px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(59, 91, 219, 0.12);
+}
+
+.hero-card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.hero-card h1 {
+    margin: 18px 0 0;
+    font-size: clamp(2.2rem, 2.6vw, 3rem);
+    line-height: 1.02;
+}
+
+.hero-contact {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.hero-contact span {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: #f5f8ff;
+    color: #344563;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.explore-btn,
+.secondary-btn {
+    border-radius: 999px;
+    padding: 14px 26px;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.explore-btn {
+    border: none;
+    color: white;
+    background: var(--primary);
+    box-shadow: 0 16px 30px rgba(59, 91, 219, 0.16);
+}
+
+.explore-btn:hover {
+    transform: translateY(-2px);
+    background: var(--primary-strong);
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid rgba(59, 91, 219, 0.18);
+    color: var(--text);
+}
+
+.hero-image {
+    position: relative;
+    min-height: 420px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(59, 91, 219, 0.16), rgba(92, 125, 255, 0.05));
+    box-shadow: var(--shadow);
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(59, 91, 219, 0.18), transparent 35%);
+}
+
+.hero-image img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 3px solid rgba(59, 91, 219, 0.16);
+}
+
+#mainContent {
+    display: block;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    padding: 28px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(100, 116, 139, 0.08);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 91, 219, 0.18);
+}
+
+.section-title {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 1.35rem;
+    color: #242f4a;
+}
+
+.card p,
+.card ul {
+    color: #475569;
+}
+
+.card ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.card ul li {
+    margin-bottom: 10px;
+}
+
+.project-list p {
+    margin: 0 0 12px;
+}
+
+.project-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+}
+
+.project-list a::after {
+    content: "↗";
+    font-size: 0.95rem;
+}
+
+.language-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.language-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid rgba(59, 91, 219, 0.12);
+    box-shadow: 0 8px 18px rgba(59, 91, 219, 0.08);
+}
+
+.language-badge img {
+    width: 36px;
+    height: 36px;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.social-links a {
+    width: 58px;
+    height: 58px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #eef2ff;
+    box-shadow: 0 12px 28px rgba(59, 91, 219, 0.08);
+}
+
+.social-links img {
+    width: 28px;
+    height: 28px;
+    filter: saturate(0.8);
+}
+
+footer {
+    margin: 42px 0 24px;
+    padding: 18px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 1080px) {
+    .hero-grid,
+    .section-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 720px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 18px;
+    }
+
+    .hero-card {
+        padding: 28px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-actions button,
+    .secondary-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .language-grid {
+        justify-content: flex-start;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">PORTFOLIO</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="intro">
+        <div class="hero-grid">
+            <article class="hero-card">
+                <p style="margin:0;font-size:.95rem;font-weight:700;letter-spacing:.14em;color:#4f6dca;">Hi, I'm Shawn</p>
+                <h1>Student Portfolio with modern UI and polished UX</h1>
+                <p>I am Shawn Kerby Magdangal from Calius Gueco, Concepcion, Tarlac. I enjoy basketball, family time, and building small web experiences that feel clean and friendly.</p>
+                <div class="hero-contact">
+                    <span>📍 Calius Gueco, Philippines</span>
+                    <span>📧 shawnmagdangal@gmail.com</span>
+                    <span>📞 +63 51 324 1721</span>
+                </div>
+                <div class="hero-actions">
+                    <button class="explore-btn" onclick="showPortfolio()">Explore My Portfolio</button>
+                    <a class="secondary-btn" href="#contact">Contact Me</a>
+                </div>
+            </article>
+            <figure class="hero-image">
+                <img src="images/shawn.jpg" alt="Shawn Magdangal portrait">
+            </figure>
+        </div>
+    </section>
+
+    <section id="mainContent">
+        <div class="section-grid">
+            <article id="about" class="card">
+                <h2 class="section-title">👤 About Me</h2>
+                <p>I'm a student who loves learning new skills, enjoying basketball, spending time with family, and designing web pages with a calm, modern look.</p>
+                <ul>
+                    <li>Don't rush things</li>
+                    <li>Create your own story</li>
+                    <li>What goes around comes around</li>
+                </ul>
+            </article>
+
+            <article id="education" class="card">
+                <h2 class="section-title">🎓 Education</h2>
+                <p><strong>Senior High School:</strong> Anastacio G. Yumul HighSchool | HUMSS</p>
+                <p><strong>Junior High School:</strong> Anastacio G. Yumul HighSchool</p>
+                <p><strong>Elementary School:</strong> Calius Gueco Elementary School</p>
+            </article>
+
+            <article id="projects" class="card">
+                <h2 class="section-title">📽️ Projects</h2>
+                <div class="project-list">
+                    <p><strong>MIDTERM LAB TASK 1:</strong> <a href="MIDTERM/m1/resume.html" target="_blank">Resume</a></p>
+                    <p><strong>MIDTERM LAB TASK 2:</strong> <a href="MIDTERM/m2/orderedlist.html" target="_blank">Ordered and Unordered Lists</a></p>
+                    <p><strong>MIDTERM LAB TASK 3:</strong> <a href="MIDTERM/m3/exercise.html" target="_blank">Request for Proposal</a></p>
+                    <p><strong>MIDTERM LAB TASK 4:</strong> <a href="MIDTERM/m4/map.html" target="_blank">Map</a></p>
+                    <p><strong>MIDTERM LAB TASK 5:</strong> <a href="MIDTERM/m5/css.html" target="_blank">Inline CSS</a></p>
+                    <p><strong>MIDTERM LAB TASK 6:</strong> <a href="MIDTERM/m6/display1.html" target="_blank">Display CSS</a></p>
+                    <p><strong>MIDTERM LAB TASK 7:</strong> <a href="MIDTERM/m7/seman.html" target="_blank">Semantic HTML</a></p>
+                    <p><strong>MIDTERM LAB TASK 8:</strong> <a href="MIDTERM/m8/ana.html" target="_blank">Analysis</a></p>
+                </div>
+            </article>
+
+            <article class="card">
+                <h2 class="section-title">🏁 Finals</h2>
+                <p><strong>FINAL LAB TASK 1:</strong> <a href="Finals/FLT1/position.html" target="_blank">CSS Positions</a></p>
+                <p><strong>FINAL LAB TASK 2:</strong> <a href="Finals/FLT2/flex.html" target="_blank">Flexbox</a></p>
+                <p><strong>FINAL LAB TASK 3:</strong> <a href="Finals/FLT3/boot.html" target="_blank">Bootstrap</a></p>
+                <p><strong>WEBSITE:</strong> <a href="https://jlagorto1984-tech.github.io/Unihive" target="_blank">UNIHIVE WEBSITE</a></p>
+                <p><strong>DOCUMENTATION:</strong> <a href="images/doc.mp4" target="_blank">Vid Doc</a></p>
+                <p><strong>DATA BASE:</strong> <a href="images/database.png" target="_blank">Image Database</a></p>
+            </article>
+
+            <article id="languages" class="card">
+                <h2 class="section-title">🤟 Languages</h2>
+                <div class="language-grid">
+                    <span class="language-badge"><img src="images/java.jpg" alt="Java"></span>
+                    <span class="language-badge"><img src="images/python.jpg" alt="Python"></span>
+                </div>
+                <h3 style="margin-top:24px;margin-bottom:14px;color:#3b4b75;">🤸 Hobbies</h3>
+                <ul>
+                    <li>Playing video games</li>
+                    <li>Exploring new skills</li>
+                    <li>Watching series & movies</li>
+                    <li>Learning new design trends and tools</li>
+                    <li>Listening to music while designing or coding</li>
+                    <li>Making designs that feel modern and meaningful</li>
+                </ul>
+            </article>
+
+            <article id="skills" class="card">
+                <h2 class="section-title">💪 Skills</h2>
+                <ul>
+                    <li>Critical Thinking</li>
+                    <li>Time Management</li>
+                    <li>Sporty and Active</li>
+                </ul>
+                <h3 style="margin-top:24px;margin-bottom:14px;color:#3b4b75;">🙌 Fun Facts</h3>
+                <ul>
+                    <li>I always challenge myself</li>
+                    <li>I enjoy learning new things</li>
+                    <li>I'm starting to enjoy coding out of curiosity</li>
+                    <li>Always awake and still got energy for the day</li>
+                </ul>
+            </article>
+
+            <article id="contact" class="card">
+                <h2 class="section-title">#️⃣ Contact</h2>
+                <p>Let's connect! Follow me or send a message using the links below.</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/" target="_blank"><img src="images/facebook.png" alt="Facebook"></a>
+                    <a href="https://www.instagram.com/" target="_blank"><img src="images/instagram.png" alt="Instagram"></a>
+                    <a href="https://www.tiktok.com/" target="_blank"><img src="images/tiktok.jpg" alt="TikTok"></a>
+                    <a href="mailto:shawnmagdangal@gmail.com" target="_blank"><img src="images/gmail.png" alt="Gmail"></a>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer>Designed to be easy to read, browse, and explore on desktop or mobile.</footer>
+
+<script>
+function showPortfolio() {
+    document.getElementById('mainContent').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+
+</body>
+</html>
